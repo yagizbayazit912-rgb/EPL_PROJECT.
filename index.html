@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aristo's EPL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 class="title">⚖️ Aristo's EPL</h1>
+    <p class="subtitle">Ethos. Pathos. Logos.</p>
+
+    <svg class="aim-svg" id="aimSvg"></svg>
+
+    <!-- SCREEN 1: CHARACTER -->
+    <div class="screen active" id="screen1">
+        <p class="section-title">— Choose Your Avatar —</p>
+        <div class="characters">
+            <div class="card" onclick="selectChar('ironman',this)">
+                <div class="card-emoji">🦾</div>
+                <div class="card-name">Iron Man</div>
+                <div class="card-desc">Genius. Billionaire. But sleepless, drinks too much, and burns through cash.</div>
+            </div>
+            <div class="card" onclick="selectChar('ted',this)">
+                <div class="card-emoji">📖</div>
+                <div class="card-name">Ted Mosby</div>
+                <div class="card-desc">Hopeless romantic. Doom scrolls at 2am and stress-eats pizza.</div>
+            </div>
+            <div class="card" onclick="selectChar('shelby',this)">
+                <div class="card-emoji">🎩</div>
+                <div class="card-name">Thomas Shelby</div>
+                <div class="card-desc">Sharp mind. Heaviest smoker, barely sleeps, runs on whiskey.</div>
+            </div>
+        </div>
+        <button class="btn" id="btnToAlgo" onclick="goToScreen2()">NEXT ➜</button>
+    </div>
+
+    <!-- SCREEN 2: ALGORITHM -->
+    <div class="screen" id="screen2">
+        <button class="btn-back" onclick="goToScreen1()">← Back</button>
+        <div class="selected-info" id="selectedInfo"></div>
+        <p class="section-title">— Choose Your Strategy —</p>
+        <div class="algos">
+            <div class="algo-card" onclick="selectAlgo('fcfs',this)">
+                <div class="algo-icon">🚶</div>
+                <div class="algo-name">FCFS</div>
+                <div class="algo-desc">First Come First Served. Solve habits in the order they appear.</div>
+            </div>
+            <div class="algo-card" onclick="selectAlgo('sjf',this)">
+                <div class="algo-icon">⚡</div>
+                <div class="algo-name">SJF</div>
+                <div class="algo-desc">Shortest Job First. Tackle the easiest habits first.</div>
+            </div>
+            <div class="algo-card" onclick="selectAlgo('free',this)">
+                <div class="algo-icon">🧠</div>
+                <div class="algo-name">Free Play</div>
+                <div class="algo-desc">Trust your instincts. Arrange in any order you think is best.</div>
+            </div>
+        </div>
+        <button class="btn" id="btnStart" onclick="startGame()">BEGIN ⚔️</button>
+    </div>
+
+    <!-- SCREEN 3: GAME -->
+    <div class="screen" id="screen3">
+        <div class="game-header">
+            <div class="game-info">Avatar: <span id="charLabel"></span></div>
+            <div class="game-info">Strategy: <span id="algoLabel"></span></div>
+        </div>
+        <p class="hint-text">🏹 Hold on your character → pull back → release toward a building. Watch the shield!</p>
+
+        <div class="game-scene">
+
+            <!-- LEFT: solved stack + character -->
+            <div class="left-zone">
+                <div class="score-strip">
+                    <div class="score-label-text">TOTAL DAYS</div>
+                    <div class="live-score" id="liveScore">0</div>
+                    <div class="score-unit">days to recover</div>
+                </div>
+                <div class="solved-stack-area" id="solvedStack"></div>
+                <div class="char-ground">
+                    <div class="char-zone" id="charZone">
+                        <div class="pull-indicator">🏹 PULL & AIM</div>
+                        <div class="char-avatar" id="charAvatar"></div>
+                        <div class="char-name-label" id="charNameLabel">IRON MAN</div>
+                        <div class="pull-power-bar">
+                            <div class="pull-power-fill" id="pullPowerFill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPACER -->
+            <div class="mid-spacer"></div>
+
+            <!-- BARRIER -->
+            <div class="barrier-col" id="barrierCol">
+                <div class="barrier-panel" id="barrierPanel">🛡️</div>
+            </div>
+
+            <!-- SPACER -->
+            <div class="mid-spacer2"></div>
+
+            <!-- RIGHT: buildings -->
+            <div class="right-zone">
+                <div class="buildings-row" id="buildingsRow"></div>
+                <div class="right-ground"></div>
+            </div>
+
+        </div>
+
+        <div class="game-footer">
+            <button class="btn visible" onclick="submitSolution()">SUBMIT ⚖️</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 4: RESULTS -->
+    <div class="screen" id="screen4">
+        <p class="section-title" style="margin-bottom:32px">— The Verdict of Aristo —</p>
+        <div class="results-area">
+            <div class="result-row">
+                <div class="result-label">🧠 Your Order</div>
+                <div class="result-blocks" id="userResultBlocks"></div>
+                <div class="game-info" style="margin-left:auto"><span id="userDays"></span></div>
+            </div>
+            <div class="result-row">
+                <div class="result-label">⚡ Algorithm</div>
+                <div class="result-blocks" id="algoResultBlocks"></div>
+                <div class="game-info" style="margin-left:auto"><span id="algoDays"></span></div>
+            </div>
+            <div class="result-row">
+                <div class="result-label">⚖️ Aristo</div>
+                <div class="result-blocks" id="aristoResultBlocks"></div>
+                <div class="game-info" style="margin-left:auto"><span id="aristoDays"></span></div>
+            </div>
+            <div class="score-box">
+                <div class="score" id="scoreValue"></div>
+                <div class="score-label">Optimality Score — how close you were to Aristo's solution</div>
+            </div>
+            <div class="verdict" id="verdict"></div>
+            <div class="aristo-note" id="aristoNote"></div>
+            <div style="text-align:center">
+                <button class="btn visible" onclick="playAgain()">PLAY AGAIN ↩</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
